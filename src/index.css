@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 213 27% 84%;
+    --card: 222 47% 14%;
+    --card-foreground: 213 27% 84%;
+    --popover: 222 47% 14%;
+    --popover-foreground: 213 27% 84%;
+    --primary: 217 91% 65%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 32% 28%;
+    --secondary-foreground: 213 27% 84%;
+    --muted: 217 32% 28%;
+    --muted-foreground: 232 15% 55%;
+    --accent: 217 91% 65%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 354 75% 65%;
+    --destructive-foreground: 213 27% 84%;
+    --border: 217 32% 28%;
+    --input: 217 32% 28%;
+    --ring: 217 91% 65%;
+    --radius: 0.5rem;
+  }
+
+  .light {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 210 20% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 210 20% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 65%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 217 91% 65%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 354 75% 65%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 214 14% 85%;
+    --input: 214 14% 85%;
+    --ring: 217 91% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: Inter, system-ui, sans-serif;
+  }
+}
+
+.overlay-window {
+  -webkit-app-region: drag;
+}
+
+.overlay-window button,
+.overlay-window input,
+.overlay-window textarea {
+  -webkit-app-region: no-drag;
+}
+
+.markdown-content pre {
+  @apply bg-secondary/50 rounded-md p-3 overflow-x-auto;
+}
+
+.markdown-content code {
+  @apply font-mono text-sm;
+}
+
+.markdown-content p {
+  @apply mb-3 last:mb-0;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  @apply ml-4 mb-3;
+}
+
+.markdown-content li {
+  @apply mb-1;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  @apply font-semibold mb-2 mt-4 first:mt-0;
+}
+
+.markdown-content h1 {
+  @apply text-xl;
+}
+
+.markdown-content h2 {
+  @apply text-lg;
+}
+
+.markdown-content h3 {
+  @apply text-base;
+}
+
+.markdown-content blockquote {
+  @apply border-l-4 border-primary/50 pl-3 italic;
+}
+
+.markdown-content a {
+  @apply text-primary underline;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
