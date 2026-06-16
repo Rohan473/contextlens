@@ -2,11 +2,9 @@ use std::ffi::OsString;
 use std::os::windows::ffi::OsStringExt;
 
 #[cfg(target_os = "windows")]
-use windows::Win32::Foundation::{CloseHandle, HWND};
+use windows::Win32::Foundation::CloseHandle;
 #[cfg(target_os = "windows")]
-use windows::Win32::System::ProcessStatus::{GetModuleBaseNameW, GetModuleFileNameExW};
-#[cfg(target_os = "windows")]
-use windows::Win32::System::Threading {
+use windows::Win32::System::Threading::{
     OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_FORMAT, PROCESS_QUERY_LIMITED_INFORMATION,
 };
 #[cfg(target_os = "windows")]

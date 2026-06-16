@@ -95,10 +95,10 @@ pub fn capture_selection_with_copy() -> Result<(String, Option<String>), String>
         .get_text()
         .map_err(|e| format!("Failed to read clipboard after copy: {}", e))?;
 
-    if let Some(original) = original {
+    if let Some(ref original) = original {
         if !original.trim().is_empty() {
             clipboard
-                .set_text(&original)
+                .set_text(original.clone())
                 .map_err(|e| format!("Failed to restore clipboard: {}", e))?;
         }
     }

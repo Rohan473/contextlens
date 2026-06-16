@@ -42,13 +42,37 @@ async function generateIcons() {
     console.log(`Created ${name}`);
   }
 
-  // Create ICO file (simplified - just a PNG renamed)
-  // For proper ICO, you'd need a more complex solution
-  await sharp(Buffer.from(svg))
-    .resize(256, 256)
-    .png()
-    .toFile(path.join(iconsDir, 'icon.ico'));
-  console.log('Created icon.ico (PNG format)');
+  // Build a real ICO container (ICONDIR + ICONDIRENTRY headers) embedding
+  // PNG-compressed frames, which is the format Windows has supported since Vista.
+  const icoSizes = [16, 32, 48, 256];
+  const pngBuffers = await Promise.all(
+    icoSizes.map((size) => sharp(Buffer.from(svg)).resize(size, size).png().toBuffer())
+  );
+
+  const headerSize = 6 + 16 * icoSizes.length;
+  let offset = headerSize;
+  const header = Buffer.alloc(headerSize);
+  header.writeUInt16LE(0, 0); // reserved
+  header.writeUInt16LE(1, 2); // type: icon
+  header.writeUInt16LE(icoSizes.length, 4); // image count
+
+  icoSizes.forEach((size, i) => {
+    const entryOffset = 6 + 16 * i;
+    const png = pngBuffers[i];
+    header.writeUInt8(size >= 256 ? 0 : size, entryOffset); // width
+    header.writeUInt8(size >= 256 ? 0 : size, entryOffset + 1); // height
+    header.writeUInt8(0, entryOffset + 2); // color count
+    header.writeUInt8(0, entryOffset + 3); // reserved
+    header.writeUInt16LE(1, entryOffset + 4); // planes
+    header.writeUInt16LE(32, entryOffset + 6); // bit count
+    header.writeUInt32LE(png.length, entryOffset + 8); // bytes in resource
+    header.writeUInt32LE(offset, entryOffset + 12); // offset
+    offset += png.length;
+  });
+
+  const ico = Buffer.concat([header, ...pngBuffers]);
+  fs.writeFileSync(path.join(iconsDir, 'icon.ico'), ico);
+  console.log('Created icon.ico (real ICO container)');
 
   console.log('All icons generated successfully!');
 }

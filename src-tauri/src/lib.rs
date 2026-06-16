@@ -141,6 +141,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             capture_selection,
             capture_clipboard,
+            capture_screenshot_full,
             capture_screenshot_region,
             register_hotkeys,
         ])

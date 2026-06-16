@@ -1,4 +1,4 @@
-use image::ImageFormat;
+use screenshots::image::ImageFormat;
 use screenshots::Screen;
 use std::io::Cursor;
 use tracing::info;
